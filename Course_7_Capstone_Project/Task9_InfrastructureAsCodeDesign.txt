@@ -1,0 +1,39 @@
+CAPSTONE TASK 9: INFRASTRUCTURE AS CODE DESIGN
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization - IaC Architecture
+
+1. IAC COMPONENTS & DIRECTORY STRUCTURE
+We use HashiCorp Terraform as our primary IaC tool. The directory structure separates environments (staging vs production) and resources (networking vs compute):
+
+├── modules/
+│   ├── vpc/
+│   │   ├── main.tf, variables.tf, outputs.tf
+│   ├── kubernetes_cluster/
+│   │   ├── main.tf, variables.tf, outputs.tf
+│   └── database/
+│       ├── main.tf, variables.tf, outputs.tf
+└── environments/
+    ├── staging/
+    │   ├── main.tf, backend.tf, terraform.tfvars
+    └── production/
+        ├── main.tf, backend.tf, terraform.tfvars
+
+2. MODULES REUSABILITY
+Terraform modules are parameterized and written generically:
+- VPC Module: Configures CIDR blocks, private/public subnets, NAT Gateways, and route tables.
+- Kubernetes Module: Configures worker node pools, auto-scaling parameters, and cluster endpoints.
+- Database Module: Configures DB engine version, storage sizing, and security group rules.
+
+3. STATE MANAGEMENT STRATEGY
+- Remote Backend: Terraform state is stored securely in remote cloud object storage (e.g., AWS S3 bucket / IBM Cloud Object Storage) with AES-256 server-side encryption.
+- State Locking: Implement state locking via DynamoDB (for AWS) or Cloud Database locking services, preventing concurrent executions from corrupting the state file.
+
+4. DRIFT DETECTION PROCESS
+- Continuous Auditing: Configure scheduled CI/CD jobs (using Terraform plan -detailed-exitcode) run daily.
+- Alerting Workflow: If the daily plan detects drift (exit code 2, indicating changes were made outside Terraform):
+  * Trigger an automated Slack alert to the SRE team.
+  * SREs review the drift and either run terraform apply to revert changes or import manual modifications into the code base.
+
+5. MULTI-CLOUD SUPPORT
+Terraform supports multi-cloud deployments through cloud-specific provider declarations. We configure aws and ibm providers in our root modules:
+- Provider definitions map credentials dynamically using environment variables populated during CI/CD execution, ensuring credentials are never saved in source files.

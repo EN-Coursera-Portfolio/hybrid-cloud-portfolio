@@ -1,0 +1,11 @@
+# Ignore local OS metadata
+.DS_Store
+Thumbs.db
+
+# Ignore IDE settings
+.idea/
+.vscode/
+
+# Ignore local execution artifacts
+*.log
+tmp/

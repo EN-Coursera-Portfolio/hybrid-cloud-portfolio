@@ -1,0 +1,44 @@
+CAPSTONE TASK 5: CI/CD PIPELINE DESIGN DOCUMENTATION
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization - Deployment Pipeline
+
+1. PIPELINE OVERVIEW
+The automated CI/CD pipeline is designed to build, test, package, and deploy containerized microservices to our hybrid cloud environment. The pipeline executes on every git push or pull request to the main branch.
+
+2. PIPELINE STAGES, INPUTS, OUTPUTS, AND FAILURE CONDITIONS
+
+- STAGE 1: SOURCE & CODE LINTING
+  * Trigger: Git push/PR to main branch.
+  * Inputs: Source code files, package.json, linter configurations (.eslintrc).
+  * Outputs: Clean source code artifact, code syntax validation status.
+  * Failure Conditions: Fails if the linter detects syntax errors, code style violations, or deprecated dependencies.
+
+- STAGE 2: UNIT & INTEGRATION TESTING
+  * Inputs: Linted source code, mock database configurations.
+  * Outputs: Test coverage reports, unit testing verification logs.
+  * Failure Conditions: Fails if any unit test fails or if code coverage falls below the 80% threshold.
+
+- STAGE 3: SECURITY SCANNING (SAST & SECRETS)
+  * Inputs: Source code repository files.
+  * Outputs: Vulnerability reports (Snyk/SonarQube scans), secrets check status.
+  * Failure Conditions: Fails if high or critical vulnerabilities are discovered, or if any hardcoded API keys/passwords are detected.
+
+- STAGE 4: CONTAINER BUILD & IMAGE PUSH
+  * Inputs: Verified source code, Dockerfile, Docker registry credentials (stored as secrets).
+  * Outputs: Compiled Docker image pushed to Container Registry (e.g., IBM Cloud Container Registry / AWS ECR).
+  * Failure Conditions: Fails if Docker compilation fails or if there are connection issues with the image registry.
+
+- STAGE 5: COMPLIANCE CHECK (POLICY-AS-CODE)
+  * Inputs: Kubernetes manifest files (YAML), Open Policy Agent (OPA) rule files.
+  * Outputs: Manifest validation report.
+  * Failure Conditions: Fails if OPA detects non-compliant parameters, such as a container running as root or missing resource limits.
+
+- STAGE 6: STAGING DEPLOYMENT & SMOKE TESTING
+  * Inputs: Certified Docker image, Helm charts, staging environment credentials.
+  * Outputs: Microservice deployed to Staging Kubernetes namespace, smoke test logs.
+  * Failure Conditions: Fails if the service fails to reach a running state within 5 minutes, or if post-deployment smoke tests return errors.
+
+- STAGE 7: PRODUCTION DEPLOYMENT (BLUE-GREEN)
+  * Inputs: Staging-approved image version, production Helm values.
+  * Outputs: Active traffic routed to new version, version tag applied to git repository.
+  * Failure Conditions: Fails if production pods fail to pass health probes, triggering an automatic rollback to the previous stable release.

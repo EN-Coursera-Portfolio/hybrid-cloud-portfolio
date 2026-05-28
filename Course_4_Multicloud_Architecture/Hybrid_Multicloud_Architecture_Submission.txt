@@ -1,0 +1,53 @@
+HYBRID AND MULTICLOUD ARCHITECTURE DESIGN
+AUTHOR: Coursera Learner (EN)
+
+1. ARCHITECTURE DESIGN AND PATTERN SELECTION
+- Target Pattern: Active-Active Hybrid Multi-Cloud Architecture.
+- Compute Layer: Workloads are containerized and deployed on managed Kubernetes clusters across two cloud providers (e.g., IBM Cloud Kubernetes Service and AWS EKS) to ensure provider redundancy.
+- Edge Layer: A global load balancer directs traffic between the two cloud environments based on geographical proximity and server health.
+- On-Premises Core: Legacy billing and transaction log storage remain on-premises due to local compliance mandates. They are exposed to cloud-native microservices via a secure API Gateway over a dedicated VPN connection.
+- Portability Strategy: By containerizing all microservices (Checkout, Inventory, Catalog) using Docker, we prevent vendor lock-in, enabling seamless migration of services between cloud providers.
+
+2. GLOBAL ROUTING AND FAILOVER STRATEGY
+- Routing Technology: Latency-based DNS routing combined with HTTP Keep-Alive health checks.
+- Failover Mechanism: If a cloud provider region encounters a service outage:
+  * The global load balancer automatically detects the failure within 10 seconds through health probes.
+  * Traffic is redirected dynamically to the secondary active cloud provider region.
+  * Failover is seamless to the customer, as sessions are stored in a distributed session database replicated across both clouds.
+  * Back-end VPN connections are configured in a dual-tunnel active-active setup, securing continuous routing to the on-premises database.
+
+3. DATA PLACEMENT AND REPLICATION STRATEGY
+- Data Partitioning:
+  * Catalog and Product data are stored in a read-replica database replicated across both cloud regions.
+  * Customer transaction data is written to regional relational databases and synchronized asynchronously to the on-premises master database.
+- Replication Model:
+  * Master-Replica configuration. On-premises holds the source-of-truth master database.
+  * Read replicas in the cloud are updated continuously via TLS-encrypted database replication.
+  * Recovery Objectives: Recovery Time Objective (RTO) is under 5 minutes, and Recovery Point Objective (RPO) is under 1 minute for transaction data.
+
+4. SYSTEM ARCHITECTURE DIAGRAM DESCRIPTION (ASCII DIAGRAM)
+
+           [Global Load Balancer / Route 53 or CIS]
+                   /                      \ (TLS 1.3)
+                  v                        v
+        [Cloud Provider A: AWS]     [Cloud Provider B: IBM Cloud]
+        +---------------------+     +---------------------------+
+        | Managed Kubernetes  |     | Managed Kubernetes        |
+        |  - Checkout Pods    |     |  - Checkout Pods          |
+        |  - Catalog Pods     |     |  - Catalog Pods           |
+        |  - Redis Session    | <-> |  - Redis Session          | (Sync)
+        +---------------------+     +---------------------------+
+                  \                        /
+             (VPN Tunnel)             (VPN Tunnel)
+                    \                    /
+                     v                  v
+               [On-Premises Data Center / Private Cloud]
+               +----------------------------------------+
+               |  - API Gateway                         |
+               |  - Legacy Relational Database (Master)  |
+               +----------------------------------------+
+
+5. DESIGN JUSTIFICATIONS
+- Decoupling microservices prevents a database lock in one service from crashing other systems.
+- Running active-active Kubernetes clusters across different cloud providers eliminates provider lock-in and protects against single-provider cloud outages.
+- Keeping transaction records on-premises secures compliance with local data protection regulations while allowing the public-facing services to run in the cloud.

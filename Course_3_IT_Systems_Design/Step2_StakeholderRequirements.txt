@@ -1,0 +1,36 @@
+DIGITAL TRANSFORMATION STRATEGY - STEP 2: STAKEHOLDER REQUIREMENTS
+AUTHOR: Coursera Learner (EN)
+
+1. STAKEHOLDERS AND THEIR INTERESTS
+- VP of Customer Experience (Sponsor): Interested in reducing customer support costs, increasing customer retention, and improving CSAT scores.
+- Support Agents (Users): Interested in having a single, simplified dashboard to view shipping status and resolve claims quickly without hopping between systems.
+- IT Operations Lead (Architect): Interested in system reliability, high availability, database replication integrity, and minimizing maintenance windows.
+- Chief Security Officer (Compliance): Interested in ensuring GDPR/CCPA compliance and securing customer PII during database lookups.
+
+2. FUNCTIONAL REQUIREMENTS (FR) & JUSTIFICATIONS
+- FR-01: Real-time Order Tracking Look-up
+  * Description: System must retrieve shipping updates using the carrier API and display them in the support agent portal.
+  * Justification: Directly reduces support call volume by providing instant order updates.
+- FR-02: Self-Service Order Cancellation
+  * Description: Customers must be able to cancel an order directly from their dashboard within 30 minutes of checkout.
+  * Justification: Reduces warehouse processing of unwanted orders, cutting logistical costs.
+- FR-03: Consolidated Agent Dashboard
+  * Description: Support agents must have a unified interface displaying customer billing, inventory, and order records.
+  * Justification: Accelerates agent response times, increasing support efficiency.
+- FR-04: Automated RMA Code Generation
+  * Description: The system must automatically generate pre-paid shipping labels for valid defect returns.
+  * Justification: Streamlines the return process, reducing manual label generation tasks.
+
+3. NON-FUNCTIONAL REQUIREMENTS (NFR) & JUSTIFICATIONS
+- NFR-01: Low Latency API Response
+  * Description: API responses from the inventory database must complete in under 500 milliseconds.
+  * Justification: Essential for keeping the web portal responsive and preventing customer cart abandonment.
+- NFR-02: High Uptime Availability
+  * Description: The core microservices architecture must guarantee 99.9% uptime.
+  * Justification: Essential for supporting international shoppers across different time zones.
+- NFR-03: GDPR/CCPA Compliance
+  * Description: Personal customer data must be encrypted in transit and masked at rest.
+  * Justification: Protects the business from compliance penalties and legal risks.
+- NFR-04: Horizontal Auto-Scaling
+  * Description: The checkout service must scale dynamically from 3 to 15 container instances under high loads.
+  * Justification: Prevents checkout server crashes during promotional events and traffic spikes.

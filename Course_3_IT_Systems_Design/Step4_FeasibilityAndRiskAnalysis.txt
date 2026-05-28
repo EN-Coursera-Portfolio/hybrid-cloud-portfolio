@@ -1,0 +1,26 @@
+DIGITAL TRANSFORMATION STRATEGY - STEP 4: FEASIBILITY AND RISK ANALYSIS
+AUTHOR: Coursera Learner (EN)
+
+1. FEASIBILITY ANALYSIS
+- Technical Feasibility: High. Standard cloud platforms (e.g., AWS, IBM Cloud) provide managed Kubernetes (EKS/IKS) and relational databases (RDS/PostgreSQL) with built-in auto-scaling and replication tools. Our development team has basic container experience, but will require expert contractor support for database refactoring.
+- Economic Feasibility: High. The project has a budget of $200,000. Expected runtime costs for cloud services are $3,000/month, compared to our current $5,000/month on-premises hardware cooling, power, and licensing costs. This provides a clear return on investment (ROI) within 18 months of deployment.
+- Operational Feasibility: High. Support agents will transition to a single, consolidated web dashboard, reducing task complexity. Operations teams will benefit from automated stock replenishment alerts, minimizing manual inventory audits.
+
+2. PROJECT RISKS AND MITIGATION MEASURES
+- Risk 1: Legacy Database Integration Complexity
+  * Impact: Delays in data migration could push back the checkout migration timeline.
+  * Mitigation: Implement a hybrid "strangler-fig" pattern, migrating smaller services (like FAQs and inventory lookups) first while using temporary API adapters to sync data with the legacy database.
+- Risk 2: Staff Skill Gaps in Cloud Operations
+  * Impact: Lack of knowledge in managing Kubernetes can lead to misconfigured resources and security issues.
+  * Mitigation: Allocate 15% of the project budget to purchase certified training courses for the internal IT team, and hire a DevOps contractor to manage build pipelines during development.
+- Risk 3: Data Security and Compliance Breaches
+  * Impact: Leaking customer PII during migrations can result in legal penalties and brand damage.
+  * Mitigation: Enforce encryption at rest (AES-256) and in transit (TLS 1.3). Set up access controls via IAM policies and configure automatic data masking in non-production environments.
+
+3. ALIGNMENT WITH THE 9-MONTH TIMELINE
+By adopting an Agile scrum framework and applying the strangler-fig pattern, the project team can deliver functional updates incrementally. The 9-month schedule is protected by:
+- Months 1-3: Foundations, API Gateway configuration, and developer training.
+- Months 4-6: Gradual migration of read-only services (inventory lookups, FAQs).
+- Months 7-8: Migration of transactional services (checkout, returns tracking).
+- Month 9: User acceptance testing (UAT), stress testing, and final production go-live.
+This staged approach mitigates integration risks, preventing project delays and ensuring a successful, on-time launch.

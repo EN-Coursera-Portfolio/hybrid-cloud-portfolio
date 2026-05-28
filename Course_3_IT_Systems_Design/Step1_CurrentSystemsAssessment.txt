@@ -1,0 +1,19 @@
+DIGITAL TRANSFORMATION STRATEGY - STEP 1: CURRENT SYSTEMS ASSESSMENT
+AUTHOR: Coursera Learner (EN)
+
+1. CURRENT SYSTEM ARCHITECTURE SUMMARY
+The current IT systems architecture of Shop Ease Online is a monolithic legacy design. It features a single, centralized on-premises relational database hosting inventory, order, billing, and customer profile details. The web frontend and checkout services run on a tightly coupled application server cluster. The lack of standard API endpoints means integrations with carrier services, payment gateways, and inventory systems are handled via scheduled batch file transfers (FTP/CSV imports) and hardcoded database adapters.
+
+2. PAIN POINTS, IMPACT, AND ROOT CAUSES
+- Inefficient Inventory Synchronization:
+  * Impact: Customers experience stockouts and order cancellation messages after completing transactions.
+  * Root Cause: Database updates are processed via nightly batch imports rather than real-time transactional sync.
+- System Downtime During Traffic Spikes:
+  * Impact: During holiday promotional events, the checkout app crashes, leading to lost sales and decreased brand trust.
+  * Root Cause: Tight coupling of checkout and payment logic on a single server pool that does not support auto-scaling.
+- Slow Customer Service Resolutions:
+  * Impact: Support queues are long, and call-center operations costs are rising.
+  * Root Cause: Support agents must manually query multiple disconnected legacy database tables to track shipping progress or modify order files.
+
+3. INEFFICIENCIES RESTRICTING SCALING AND AGILITY
+The monolithic architecture creates a single point of failure (SPOF) at the central database server. Because all sub-services share the same database connections, database locks during checkout operations slow down inventory queries and support agent lookups. Any update to a single component (e.g., changing shipping calculations) requires rebuilding and redeploying the entire application stack, introducing long development lead times and deployment risks. This prevents the business from scaling resources dynamically or rapidly releasing new features.

@@ -1,0 +1,39 @@
+HYBRID CLOUD NETWORKING, STORAGE AND DATA MANAGEMENT SUBMISSION
+AUTHOR: Coursera Learner (EN)
+
+QUESTION 1: CURRENT-STATE ARCHITECTURE WEAKNESSES (PART 1)
+- Networking Weakness: The connection between the public cloud frontend and the on-premises database relies on a single VPN tunnel over the public internet, representing a single point of failure (SPOF) and causing unstable network latency.
+- Storage Weakness: Product images and media files are stored directly on the virtual machine block storage (e.g., EBS) of a single compute server, limiting sharing across autoscaling groups.
+- Replication Weakness: Database updates rely on manual nightly SQL dumps and bulk transfers, creating synchronization delays.
+- Compliance Weakness: Customer PII is stored unencrypted in legacy database tables, violating GDPR and CCPA requirements.
+- Impact: Network bottlenecks cause checkout delays, local storage limits compute scalability, database sync delays result in catalog stock errors, and unencrypted databases create legal and regulatory compliance risks.
+
+QUESTION 2: PROPOSED ARCHITECTURE-LEVEL IMPROVEMENTS (PART 1)
+- Redundant Network Connectivity: Deploy an active-passive dual-tunnel IPSec VPN or a dedicated cloud interconnect (such as AWS Direct Connect / IBM Cloud Direct Link) with a backup VPN tunnel. This eliminates network SPOFs and guarantees consistent network throughput.
+- Decoupled Object Storage: Move static assets and product media files to a cloud object storage bucket (e.g., AWS S3 / IBM Cloud Object Storage) and serve them using a global Content Delivery Network (CDN). This reduces block storage utilization and makes images accessible to all compute instances.
+- Automated Real-time Database Replication: Set up continuous database replication (such as PostgreSQL Write-Ahead Logging replication) over the secure VPN. This ensures near real-time synchronization, reducing catalog errors.
+- Database Encryption & Masking: Implement AES-256 database column encryption for sensitive fields and apply dynamic data masking for customer-facing support views, ensuring strict regulatory alignment.
+
+QUESTION 3: EXPECTED IMPACT OF PROPOSED IMPROVEMENTS (PART 1)
+- Performance: Offloading static media to CDN object storage reduces compute server workloads, decreasing page load times from 3.5 seconds to under 800 milliseconds.
+- Availability: Dedicated interconnects and backup VPNs ensure network uptime, preventing checkout outages during internet service provider routing issues.
+- Scalability: Decoupling compute from media storage allows the application nodes to auto-scale dynamically during high-traffic promotional events.
+- Operational Risk: Real-time data synchronization reduces ordering errors, lowering manual inventory adjustment workloads for support teams.
+
+QUESTION 4: SCALABILITY, BUSINESS CONTINUITY, AND DISASTER RECOVERY LIMITATIONS (PART 2)
+- Scalability Bottleneck: The primary on-premises database cannot scale horizontally. During checkout volume spikes, write-locks cause application server connection timeouts.
+- Business Continuity Weakness: The database has no automated cross-region failover. An outage at the primary site requires manual failover intervention, causing significant downtime.
+- Disaster Recovery Weakness: The lack of system backups means a ransomware attack or physical server crash can cause permanent data loss.
+- Compliance Bottleneck: Retaining transaction logs indefinitely violates CCPA data lifecycle retention directives.
+
+QUESTION 5: PROPOSED ARCHITECTURE-LEVEL IMPROVEMENTS (PART 2)
+- Read Replicas & Database Sharding: Set up read replicas in the cloud to offload query traffic, and implement database partitioning/sharding for transaction logs to distribute writing operations.
+- Multi-Region Database Failover Groups: Configure database failover groups across two cloud regions. If the primary database encounters an outage, the secondary database automatically assumes the primary role.
+- Automated Backup & Point-in-Time Recovery (PITR): Enable automated daily database snapshots stored in write-once-read-many (WORM) storage, ensuring PITR availability.
+- Data Lifecycle Retention Policies: Implement automated retention policies that archive transaction records to cold storage after 2 years and delete customer accounts after 5 years of inactivity.
+
+QUESTION 6: IMPACT ON RESILIENCE AND COMPLIANCE (PART 2)
+- Scalability: Distributing read traffic to cloud replicas prevents database write-locks from slowing down transactional checkouts.
+- Downtime Reduction: Multi-region failover groups reduce RTO from 12 hours to under 5 minutes during database outages.
+- Resilience: Automated PITR and WORM storage ensure the platform can recover from ransomware attacks without data loss.
+- Compliance: Automatic archiving and deletion policies align data practices with CCPA, protecting the business from regulatory fines.

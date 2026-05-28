@@ -1,0 +1,47 @@
+CAPSTONE TASK 1: STAKEHOLDER REGISTER
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization
+
+BUSINESS OBJECTIVES:
+1. Modernize legacy monolithic systems into a scalable, cloud-native microservices architecture.
+2. Maintain critical on-premises components for local data compliance and inventory storage.
+3. Improve system availability to 99.99% and reduce checkout response times to under 1 second.
+4. Establish automated CI/CD pipelines to reduce software deployment cycles from monthly to daily.
+
+STAKEHOLDER REGISTER TABLE
+
+1. STAKEHOLDER: VP of E-Commerce (Business Sponsor)
+- Role: Executive Sponsor
+- Power: High
+- Interest: High
+- Primary Concerns: Online platform uptime, checkout conversion rates, overall project ROI, and meeting project milestones within budget.
+
+2. STAKEHOLDER: Lead Cloud Architect
+- Role: Technical Architect
+- Power: High
+- Interest: High
+- Primary Concerns: Designing a resilient multi-region infrastructure, preventing cloud provider lock-in, and ensuring robust API integrations with on-premises storage.
+
+3. STAKEHOLDER: Security & Compliance Officer
+- Role: Risk & Governance Lead
+- Power: High
+- Interest: Medium-High
+- Primary Concerns: Compliance with GDPR/CCPA data regulations, securing credit card payments (PCI-DSS), IAM role segregation, and log audit trails.
+
+4. STAKEHOLDER: Operations Manager (SRE Team)
+- Role: Infrastructure Maintainer
+- Power: Medium
+- Interest: High
+- Primary Concerns: System observability, real-time metrics, automated failover triggers, and clear deployment rollback runbooks during outages.
+
+5. STAKEHOLDER: E-Commerce Developers
+- Role: Software Engineers
+- Power: Low-Medium
+- Interest: High
+- Primary Concerns: Local testing environments, fast CI/CD builds, clear API specifications, and minimizing manual configuration overhead.
+
+6. STAKEHOLDER: Store Support Staff
+- Role: End Users (Internal)
+- Power: Low
+- Interest: High
+- Primary Concerns: Reliable inventory updates, low latency for physical store stock checkups, and a unified agent support dashboard.

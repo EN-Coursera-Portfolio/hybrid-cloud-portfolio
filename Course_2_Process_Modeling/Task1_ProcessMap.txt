@@ -1,0 +1,47 @@
+AUTO PART REPLACEMENT PROCESS MAP (ASCII FLOW)
+AUTHOR: Coursera Learner (EN)
+
+Actors: Customer, Store Clerk, Inventory System, Manager
+
+[Customer] ---> (Submits Replacement Request & Invoice) ---> [Store Clerk]
+                                                                  |
+                                                                  v
+                                                        (Verifies Purchase?)
+                                                           /          \
+                                                         Yes           No
+                                                         /              \
+                                                        v                v
+                                               (Evaluates Defect)   [Reject Request]
+                                                  /          \
+                                               Valid        Invalid
+                                                /              \
+                                               v                v
+                                    (Checks Inventory)     [Reject Request]
+                                      /            \
+                                  In Stock     Out of Stock
+                                    /                \
+                                   v                  v
+                      [Issue Replacement Part]   (Under $50?)
+                                                   /       \
+                                                 Yes        No
+                                                 /            \
+                                                v              v
+                                         [Issue Refund]  [Escalate to Manager]
+                                                                 |
+                                                                 v
+                                                         (Manager Decision)
+                                                           /            \
+                                                       Refund          Backorder
+                                                        /                  \
+                                                       v                    v
+                                                 [Issue Refund]     [Place Backorder &]
+                                                                    [Notify Customer]
+
+DETAILED FLOW CONNECTIONS:
+1. Start: Customer submits replacement request with original purchase invoice.
+2. Step 2 (Decision): Clerk checks invoice validity. If invalid, request is rejected. If valid, proceed.
+3. Step 3 (Decision): Clerk evaluates product defect. If not defective, request is rejected. If defective, proceed.
+4. Step 4 (Decision): Clerk checks inventory system. If part is in stock, clerk issues replacement. If out of stock, proceed.
+5. Step 5 (Decision): Clerk checks part value. If part is under $50, clerk issues an immediate refund. If part is $50 or over, clerk escalates to Manager.
+6. Step 6 (Decision): Manager reviews case and decides whether to issue refund or place a backorder.
+7. End: Clerk issues replacement/refund or places backorder and updates customer.

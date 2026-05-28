@@ -1,0 +1,27 @@
+CAPSTONE TASK 2: REQUIREMENTS DOCUMENTATION
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization
+
+1. FUNCTIONAL REQUIREMENTS (FR) TABLE
+
+ID     | Requirement Description                  | Target Metrics                  | MoSCoW Priority | Justification
+-------|------------------------------------------|---------------------------------|-----------------|----------------------------------------------------
+FR-01  | Real-Time Inventory Sync                 | Database sync delay < 100ms     | Must Have       | Prevents over-selling products during flash sales.
+FR-02  | Automated Order Checkout                 | Complete transaction in 1 call  | Must Have       | Core business transaction process for shoppers.
+FR-03  | Live SRE Metric Telemetry                | Prometheus poll rate every 10s | Must Have       | Necessary for operational monitoring & alerting.
+FR-04  | Automated Deployment Rollback            | Rollback script execution < 1m  | Must Have       | Minimizes downtime during failed deployments.
+FR-05  | Customer Profile Management             | Profile loads in under 300ms    | Should Have     | Improves customer shopping experience.
+FR-06  | Order History Search                    | Searches return records in < 1s | Should Have     | Supports customer self-service inquiry flows.
+FR-07  | Dynamic Product Upsell Recommendations  | Render list in 500ms after load | Could Have      | Increases sales ticket value but not critical.
+FR-08  | Interactive Voice Search                | Latency under 2s                | Won't Have      | Exceeded budget/timeline for initial launch phase.
+
+2. NON-FUNCTIONAL REQUIREMENTS (NFR) TABLE
+
+ID     | Requirement Description                  | Measurable Target               | MoSCoW Priority | Justification
+-------|------------------------------------------|---------------------------------|-----------------|----------------------------------------------------
+NFR-01 | Platform High Availability               | Uptime SLA >= 99.99% monthly    | Must Have       | Essential for keeping e-commerce platform open 24/7.
+NFR-02 | API Response Latency                    | Latency <= 500ms for 95th %ile  | Must Have       | Ensures high customer conversion rates.
+NFR-03 | Data Privacy & Security                  | AES-256 at rest, TLS 1.3 sync   | Must Have       | Enforces compliance with GDPR and CCPA regulations.
+NFR-04 | Horizontal Auto-Scaling                  | Kubernetes pods scale in < 30s  | Must Have       | Absorbs sudden, large retail traffic spikes.
+NFR-05 | Network Redundancy                       | Dual active-active VPN links    | Should Have     | Prevents network disconnects from disrupting sync.
+NFR-06 | Log Retention & Compliance               | Immutable storage logs for 3 yr | Should Have     | Essential for security audits and validation.

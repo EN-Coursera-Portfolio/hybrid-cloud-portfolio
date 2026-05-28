@@ -1,0 +1,26 @@
+CAPSTONE TASK 7: HYBRID CLOUD ARCHITECTURE DESIGN
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization - Infrastructure Design
+
+1. WORKLOAD PLACEMENT STRATEGY
+- Cloud Environments:
+  * Public-facing customer frontend and API Gateway are deployed in IBM Cloud (US-South) and AWS (US-East-1) active-active zones.
+  * E-Commerce microservices (Checkout, Inventory Catalog, Shopping Cart) run inside managed Kubernetes pods (IKS/EKS) for dynamic scaling.
+- On-Premises Data Center:
+  * Legacy ERP databases, financial accounting systems, and historical customer transaction logs remain on-premises on VMware vSphere virtualized servers due to local compliance and data sovereignty rules.
+
+2. HYBRID NETWORK CONNECTIVITY
+- Primary Interconnect: Managed Dedicated Connection (such as AWS Direct Connect / IBM Cloud Direct Link) terminating at the on-premises core switch. This ensures a dedicated, high-speed 10Gbps link with stable under 10ms latency.
+- Secondary/Backup: Active-Active IPSec VPN tunnel configurations over high-speed business internet lines. If the dedicated interconnect drops connection, routing protocols (BGP) automatically redirect traffic to the VPN tunnels.
+
+3. SECURITY & NETWORK SEGMENTATION
+- Cloud VPC Segmentation:
+  * Public Subnets: Host the API Gateways and global load balancer entry points.
+  * Private Subnets: Host the e-commerce microservices, isolated from direct public internet access.
+  * Security Groups & Network ACLs: Restrict traffic flow. Only the API Gateway is permitted to connect to the private microservices.
+  * On-Premises Firewalls: Set up perimeter protection, allowing database lookup traffic only from designated cloud VPC IP blocks.
+
+4. HYBRID STORAGE STRATEGY
+- Static Asset Storage: Offload media assets (product images, customer receipts) to cloud object storage buckets (WORM configuration) behind a global CDN.
+- Cloud Relational Storage: Customer checkout sessions and temporary state data are stored in managed PostgreSQL instances in each cloud region.
+- On-Premises Database: Serve as the source-of-truth master database. Cloud databases replicate transaction records asynchronously to the on-premises database via encrypted TLS database replication tunnels.

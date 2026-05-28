@@ -1,0 +1,35 @@
+SHOP EASE ONLINE - AI CHATBOT PROJECT
+TASK 3: DEVELOP A RACI CHART
+AUTHOR: Coursera Learner (EN)
+
+RACI CHART & ROLES DESCRIPTION
+
+STAKEHOLDERS IDENTIFIED:
+1. Project Sponsor (VP of Customer Experience)
+2. Lead Business Analyst (BA)
+3. Lead Developer (Dev)
+4. QA / Testing Lead (QA)
+5. Customer Service Manager (Ops)
+6. Security & Compliance Officer (Security)
+
+RACI MATRIX TABLE
+
+Activity / Deliverable                 | Sponsor | BA | Dev | QA | Ops | Security
+---------------------------------------|---------|----|-----|----|-----|---------
+Define Project Scope & Budget          | A       | R  | C   | I  | C   | I
+Gather System Requirements             | I       | R  | C   | C  | C   | C
+Configure Legacy Database API          | I       | C  | R   | I  | I   | C
+Write Chatbot Intent & Dialog Flows    | I       | R  | R   | C  | R   | I
+Perform System Integration Testing     | I       | I  | R   | R  | I   | I
+User Acceptance Testing (UAT)          | C       | C  | I   | C  | R   | I
+Sign-off on GDPR/CCPA Compliance       | A       | I  | I   | I  | I   | R
+Production Deployment                  | A       | I  | R   | I  | I   | I
+
+RACI DESIGNATOR KEY & EXPLANATIONS:
+
+- Sponsor (VP of CX): Accountable (A) for project success, funding, and final regulatory approval. Consulted on major strategy changes.
+- Lead BA: Responsible (R) for defining the business scope, requirements document, and dialog workflow design.
+- Lead Dev: Responsible (R) for implementation, database integrations, testing support, and staging/prod deployments.
+- QA Lead: Responsible (R) for system integration test plans and verification of functional NFRs.
+- Ops Manager (Customer Service): Responsible (R) for coordinating user testing and preparing agents for escalations.
+- Security Officer: Responsible (R) for verifying data privacy compliance and audit policies, and signing off on the risk matrix.

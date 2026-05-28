@@ -1,0 +1,41 @@
+DIGITAL TRANSFORMATION STRATEGY - STEP 5: VISUALIZATIONS AND RECOMMENDATIONS
+AUTHOR: Coursera Learner (EN)
+
+1. SYSTEM ARCHITECTURE VISUALIZATION (CONCEPTUAL DFD)
+
+[Customer App]   [Support Dashboard]
+      |                   |
+      v                   v
+[==============================================]
+[            API Gateway (TLS 1.3)             ]
+[==============================================]
+      |                   |                  |
+      v                   v                  v
+[Checkout Service]  [Catalog Service]  [Order Tracker]
+      |                   |                  |
+      v                   v                  v
+[Managed PG SQL]    [Managed Cache]    [Carrier APIs]
+      \                   /
+       v                 v
+[==============================================]
+[       Secure Data Replication Pipeline       ]
+[==============================================]
+                      |
+                      v
+            [Legacy On-Prem Database]
+
+2. HOW THE RECOMMENDED SOLUTION ADDRESSES PAIN POINTS
+- Resolving Inventory Sync Delay: The Catalog Service leverages an in-memory cache and real-time database updates, ensuring immediate stock status updates during order checkout, preventing over-selling.
+- Eliminating Checkout Crashes: Exposing services via an API Gateway and running checkout on a Kubernetes cluster allows the compute nodes to scale horizontally during high traffic, preventing system outages.
+- Accelerating Support Agent Workflows: The consolidated dashboard aggregates transaction history, product catalogues, and real-time carrier shipping logs, enabling agents to resolve queries in under 3 minutes.
+
+3. 9-MONTH IMPLEMENTATION ROADMAP
+- Month 1: Project kickoff, stakeholder alignment, and setup of cloud provider accounts (IAM role baselines).
+- Month 2: Developer training on containerization and API design. Expose legacy database via secure API Gateway.
+- Month 3: Design, document, and test the new PostgreSQL database schema.
+- Month 4: Refactor and deploy the Catalog Service (catalog views and FAQs) to cloud staging environments.
+- Month 5: Refactor and deploy the Order Tracking Service with carrier API integrations.
+- Month 6: Refactor the Checkout Service and integrate payment gateway webhooks.
+- Month 7: Set up CI/CD pipeline automation and configure logging and monitoring systems (KPI thresholds).
+- Month 8: Execute dry-run data migrations, perform security penetration tests, and conduct UAT with support agents.
+- Month 9: Complete data sync validation, run final regression tests, and perform production go-live switch.

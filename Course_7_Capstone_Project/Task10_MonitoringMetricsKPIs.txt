@@ -1,0 +1,45 @@
+CAPSTONE TASK 10: MONITORING METRICS, KPIS, AND ROLLBACK PROCEDURE
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization - SRE Operations
+
+1. SYSTEM METRICS AND THRESHOLDS TABLE
+
+Category  | Metric / KPI Definition          | Warning Threshold  | Critical Threshold | Automated Response Action
+----------|----------------------------------|--------------------|--------------------|--------------------------------------------
+Compute   | Kubernetes Pod CPU Utilization  | > 75% for 5 mins   | > 90% for 3 mins   | Autoscale (HPA) adds pods; alerts SRE team.
+Storage   | Volume Disk Space Available     | < 20% free space   | < 10% free space   | Run log cleanup scripts; alert SRE team.
+Network   | API Gateway HTTP 5xx Error Rate | > 2% of requests   | > 5% of requests   | Route traffic to backup region.
+Database  | Active Database Connections     | > 80% pool limit   | > 95% pool limit   | Scale database connection pool dynamically.
+Compliance| Unauthorized API Call Volume     | > 10 in 1 minute   | > 50 in 1 minute   | Block source IP via WAF; alert Security.
+
+2. SYSTEM ROLLBACK PROCEDURE (VERSION CONTROL-BASED)
+
+- TRIGGER CONDITION: A newly deployed checkout-service microservice version causes a surge in HTTP 500 error rates (>5%) or latency spikes (>2s) for 3 consecutive minutes, failing production health probes.
+
+- STEP-BY-STEP ROLLBACK RUNBOOK:
+
+  * Step 1 (Identify & Alert): Monitoring tools (Prometheus/Grafana) flag the threshold breach. An automated alert is dispatched to the SRE pager.
+  
+  * Step 2 (Stop Deployment Rollout): In the CI/CD pipeline (GitHub Actions), immediately cancel the current deployment execution using:
+    ```
+    kubectl rollout undo deployment/checkout-service -n production
+    ```
+    This command instructs Kubernetes to halt the rolling update and transition pods back to the previous stable replica set version.
+  
+  * Step 3 (Verify Active Pods): Run the following verification checks:
+    ```
+    kubectl get pods -n production -l app=checkout-service
+    kubectl rollout status deployment/checkout-service -n production
+    ```
+    Verify that all running pods display the previous stable version and are passing readiness probes.
+  
+  * Step 4 (Database Sync Check): Verify database state integrity:
+    * Run database schema consistency checks using backend scripts.
+    * If a database migration rollback is required, run:
+      ```
+      npm run db:migrate:undo
+      ```
+  
+  * Step 5 (Verify Traffic Restoration): Execute endpoint curl health requests to confirm restoration of expected low latency (<500ms) and 200 OK responses.
+  
+  * Step 6 (Post-Mortem Log): SRE isolates the faulty Docker image version in the container registry and schedules a post-mortem review.

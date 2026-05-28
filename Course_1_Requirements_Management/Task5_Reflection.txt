@@ -1,0 +1,11 @@
+SHOP EASE ONLINE - AI CHATBOT PROJECT
+TASK 5: REFLECTION
+AUTHOR: Coursera Learner (EN)
+
+GENAI USE CASE REFLECTION (~250 WORDS)
+
+Using Generative AI (GenAI) during the initiation and planning phases of the Shop Ease Online AI Chatbot Project provided several measurable benefits. In terms of efficiency, GenAI acted as a powerful brainstorming assistant, quickly generating initial drafts of stakeholder lists, sorting functional and non-functional requirements, and framing MoSCoW prioritization rationales. This accelerated the document creation cycle by approximately 40%, allowing the business analysis team to focus more on tailoring variables specifically to the retail business domain rather than drafting templates from scratch.
+
+However, several clear limitations were identified during the process. GenAI tools frequently produce generalized requirements that lack domain-specific precision and sometimes hallucinate database structure assumptions that do not align with our legacy system realities. Additionally, the AI lacks contextual awareness regarding the internal organizational culture, which is a critical factor when determining RACI designations and scheduling stakeholder engagement frequencies.
+
+To mitigate these limitations and ensure the integrity of the deliverables, a structured validation process is essential. All AI-generated outputs must be reviewed by lead business analysts and system engineers against actual legacy system documentation. Additionally, stakeholder registers and RACI mappings must undergo live review workshops with business representatives to verify alignment with organizational workflows before baseline approval.

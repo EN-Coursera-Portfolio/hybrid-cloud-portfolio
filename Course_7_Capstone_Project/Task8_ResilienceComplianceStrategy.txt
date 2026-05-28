@@ -1,0 +1,25 @@
+CAPSTONE TASK 8: RESILIENCE AND COMPLIANCE STRATEGY
+AUTHOR: Coursera Learner (EN)
+PROJECT: Global Retail Platform Modernization - Security & Recovery
+
+1. HIGH AVAILABILITY (HA) DESIGN
+- Compute Availability: Kubernetes clusters are distributed across three Availability Zones (AZs) in active-active configurations, using pod anti-affinity rules to prevent co-locating critical pods on the same host.
+- Database Availability: Cloud databases deploy in Multi-AZ mode with automatic synchronous replication to a standby instance, ensuring zero-downtime failover during node crashes.
+
+2. DISASTER RECOVERY (DR) STRATEGY
+- Multi-Region Setup: Active-Passive Multi-Region failover architecture spanning AWS (Primary) and IBM Cloud (Disaster Recovery).
+- RTO & RPO Targets:
+  * Recovery Time Objective (RTO) <= 5 minutes for core database services.
+  * Recovery Point Objective (RPO) <= 1 minute for customer transactions.
+- Failover Execution: The global DNS traffic controller monitors platform health, automatically redirecting customer endpoints to the secondary region if primary servers crash.
+
+3. IDENTITY & ACCESS MANAGEMENT (IAM)
+- Identity Federation: Unify directory access by linking on-premises Active Directory to cloud provider IAM tools via Single Sign-On (SSO).
+- Access Control: Enforce strict role-based access control (RBAC) separating administrative access from read-only auditing tasks. Require Multi-Factor Authentication (MFA) for all administration portals.
+
+4. DATA PROTECTION
+- Encryption Standards: All data in transit is encrypted using TLS 1.3. Files and databases are encrypted at rest using AES-256 with keys managed in cloud Key Management Services (KMS).
+- Data Masking: Customer PII (emails, card details) is masked automatically in test environments and in support agent dashboards.
+
+5. LOGGING AND AUDIT INTEGRATION
+- SIEM Collection: Centralized logging captures audit records from VPC flow logs, API Gateways, container engines, and OS logs, aggregating them in an immutable WORM storage repository for 3 years.

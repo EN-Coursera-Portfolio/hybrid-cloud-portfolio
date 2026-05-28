@@ -1,0 +1,51 @@
+AUTO PART REPLACEMENT PROCESS NARRATIVE
+AUTHOR: Coursera Learner (EN)
+
+STEP 1: INITIATE REQUEST
+- Actor: Customer
+- Trigger: Customer discovers a defect in a purchased auto part.
+- Inputs: Defective auto part, original purchase invoice.
+- Outputs: Replacement request package.
+- Description: The Customer visits the store or submits a request online, presenting the defective part along with the original sales invoice to start the process.
+
+STEP 2: PURCHASE VERIFICATION
+- Actor: Store Clerk
+- Trigger: Receipt of replacement request.
+- Inputs: Original purchase invoice.
+- Outputs: Verified sale status (Approved/Rejected).
+- Description: The Store Clerk checks the transaction ID and purchase date on the invoice against the sales database to confirm the item was purchased at this store within the return window.
+
+STEP 3: DEFECT EVALUATION
+- Actor: Store Clerk
+- Trigger: Successful purchase verification.
+- Inputs: Defective auto part.
+- Outputs: Defect evaluation report (Valid/Invalid).
+- Description: The Store Clerk inspects the part to confirm the defect is a manufacturing issue rather than damage caused by improper installation or user neglect.
+
+STEP 4: INVENTORY CHECK
+- Actor: Store Clerk
+- Trigger: Defect confirmed as valid.
+- Inputs: Part number.
+- Outputs: Stock availability status (In Stock/Out of Stock).
+- Description: The Store Clerk queries the inventory system to check if a replacement part is currently available in the warehouse or store shelves.
+
+STEP 5: ALTERNATIVE RESOLUTION (PART OUT OF STOCK)
+- Actor: Store Clerk
+- Trigger: Inventory system shows 0 units available.
+- Inputs: Part price.
+- Outputs: Escalation ticket or Refund invoice.
+- Description: If the part is out of stock, the clerk checks the price. If it is under $50, the clerk issues an immediate refund. If it is $50 or more, the clerk creates an escalation ticket for manager approval.
+
+STEP 6: MANAGER DECISION
+- Actor: Manager
+- Trigger: Escalation ticket received.
+- Inputs: Ticket details, customer profile.
+- Outputs: Resolution decision (Refund/Backorder).
+- Description: The Store Manager reviews the customer profile and lead times, deciding whether to issue a refund or place the part on backorder.
+
+STEP 7: PROCESS COMPLETION
+- Actor: Store Clerk
+- Trigger: Manager decision or stock availability.
+- Inputs: Decision or replacement part.
+- Outputs: Replacement item, refund receipt, or backorder notification.
+- Description: The Clerk fulfills the final decision, handing the customer the replacement/refund or sending a backorder confirmation email.

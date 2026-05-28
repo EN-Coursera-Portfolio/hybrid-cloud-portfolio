@@ -1,0 +1,34 @@
+DIGITAL TRANSFORMATION STRATEGY - STEP 3: ALTERNATIVE SOLUTION EVALUATION
+AUTHOR: Coursera Learner (EN)
+
+1. COMPARATIVE ANALYSIS OF THREE SOLUTIONS
+
+CRITERIA: Scalability, Development Complexity, Initial Capital Cost, Operational Risk, Alignment with 9-month Timeline.
+
+- SOLUTION A: Cloud-Native Microservices (Kubernetes + Cloud Databases)
+  * Scalability: Very High. Services scale independently based on CPU/memory metrics.
+  * Complexity: High. Requires rebuilding the monolithic application code into containerized microservices.
+  * Initial Cost: Medium-High. Requires investment in developer training and modern cloud architecture design.
+  * Operational Risk: Low. Container failover is automated; updates can be rolled out without downtime.
+  * Timeline Alignment: Tight but feasible with skilled developers.
+
+- SOLUTION B: Lift-and-Shift (Monolith to Cloud VMs)
+  * Scalability: Low. Scaling requires sizing up the entire VM (vertical scaling), which causes downtime.
+  * Complexity: Low. Minimal code changes are required to migrate the monolith to the cloud.
+  * Initial Cost: Low. Fast migration with low upfront development labor.
+  * Operational Risk: High. Single point of failure remains; a database lock can crash the entire system.
+  * Timeline Alignment: High. Can be completed within 2 to 3 months.
+
+- SOLUTION C: Hybrid Middleware Integration (API Gateway + On-Premises DB)
+  * Scalability: Medium. Cloud frontends scale, but the legacy database remains a bottleneck.
+  * Complexity: Medium. Requires building an API integration layer on top of legacy databases.
+  * Initial Cost: Medium. Lower upfront cost since legacy databases are retained.
+  * Operational Risk: Medium. High latency due to cross-premises data sync; network outages interrupt connections.
+  * Timeline Alignment: High. Can be easily implemented in 4 to 5 months.
+
+2. RECOMMENDED SOLUTION AND RATIONALE
+We recommend Solution A (Cloud-Native Microservices). Rebuilding the monolithic checkout, inventory, and order systems into microservices running on a managed Kubernetes platform resolves the root causes of our current pain points. This solution supports automated horizontal auto-scaling, eliminating downtime during holiday traffic surges. It also separates read/write operations into specialized databases, preventing database locks from impacting support agent tools.
+
+3. TRADE-OFFS OF THE RECOMMENDED SOLUTION
+- Downside: High initial development complexity and training requirements for legacy staff.
+- Mitigating Trade-off: While development effort and initial capital costs are higher compared to a Lift-and-Shift migration, the resulting system offers lower long-term operational costs (due to pay-per-use scaling) and significantly higher business agility, outweighing the short-term complexity.

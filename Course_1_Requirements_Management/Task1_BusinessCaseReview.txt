@@ -1,0 +1,35 @@
+SHOP EASE ONLINE - AI CHATBOT PROJECT
+TASK 1: BUSINESS CASE REVIEW
+AUTHOR: Coursera Learner (EN)
+
+BUSINESS CASE ANALYSIS TABLE
+
+1. GOALS
+- Implement an AI-powered customer service chatbot to handle 70% of common customer inquiries (e.g., order tracking, returns, basic product FAQs) by Q4.
+- Reduce average customer support response time from 15 minutes to under 30 seconds for initial contact.
+- Lower operational support costs by 25% within the first six months post-implementation.
+- Improve customer satisfaction (CSAT) score by 15% through 24/7 support availability.
+
+2. CHALLENGES
+- Integrating the AI chatbot with legacy CRM and inventory databases that lack modern REST APIs.
+- Ensuring compliance with global data protection regulations (e.g., GDPR and CCPA) for handling personally identifiable information (PII).
+- Managing customer frustration during chatbot escalations to live human agents.
+- Training the AI model with high-quality historical support logs containing unstructured data.
+
+3. ASSUMPTIONS
+- The existing IT infrastructure has sufficient bandwidth and server capacity to support the chatbot host environment.
+- Customers are willing to interact with an AI chatbot for basic support requests.
+- Customer support staff will cooperate with the transition and participate in training for human-in-the-loop escalations.
+- Budget allocation is sufficient for both initial development and ongoing cloud API usage costs.
+
+4. DATA GAPS
+- Detailed categorization and frequency breakdown of historical customer support tickets.
+- Performance metrics and API capabilities of the legacy CRM and inventory management systems.
+- Exact customer demographics to tailor chatbot language and tone.
+- Current cost-per-contact metrics for live chat and phone support channels.
+
+5. CLARIFICATION QUESTIONS
+- What are the specific performance SLA requirements for database lookups (e.g., max latency for retrieving order status)?
+- Who owns the final approval for the compliance and security policies of the chatbot?
+- Is there a preferred cloud service provider (e.g., IBM Cloud, AWS, Azure) for hosting the chatbot service?
+- What is the fallback workflow if the chatbot encounters a system outage or connectivity error?

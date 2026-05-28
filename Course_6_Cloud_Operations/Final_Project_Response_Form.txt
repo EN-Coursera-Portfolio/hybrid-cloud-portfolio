@@ -1,0 +1,36 @@
+CLOUD OPERATIONS, MONITORING, SECURITY, AND COMPLIANCE - FINAL PROJECT RESPONSE FORM
+AUTHOR: Coursera Learner (EN)
+
+QUESTION 1: IDENTIFY KEY ISSUES IN SECURITY OPERATIONS AND IDENTITY AND ACCESS MANAGEMENT (IAM)
+- Lack of Centralized IAM: On-premises systems and cloud environments use separate directory services (Active Directory on-prem vs local cloud IAM users). This leads to fragmented user management, weak password policy enforcement, and delayed offboarding of employees.
+- Privilege Creep: Employees accumulate admin privileges because the organization lacks a structured Roll-Based Access Control (RBAC) and Least Privilege access management strategy.
+- Hardcoded Secrets: Database credentials, API tokens, and private keys are embedded in application configuration files and code repositories, exposing them to unauthorized access.
+- Inadequate Edge Protection: Public endpoints lack automated firewall filtering and DDoS protection, making the application vulnerable to injection attacks and service disruptions.
+
+QUESTION 2: PROPOSE ARCHITECTURE-LEVEL IMPROVEMENTS FOR IAM AND SECURITY CONTROLS
+- Federated Identity Management: Implement a centralized Identity Provider (IdP) using SAML 2.0 or OIDC (e.g., Azure AD / Okta) integrated with on-premises Active Directory and cloud providers, enabling Single Sign-On (SSO) and centralized access management.
+- Least Privilege Access with RBAC: Define strict role-based access control guidelines, mapping permissions strictly to job functions (e.g., Developer, Auditor, Operator) and mandating Multi-Factor Authentication (MFA) for all administration portals.
+- Dynamic Secret Management: Integrate a centralized secrets manager (e.g., HashiCorp Vault / Cloud Secrets Manager). Configure applications to fetch credentials dynamically at runtime using short-lived IAM service roles rather than reading hardcoded configuration files.
+- Web Application Firewall (WAF) & Shielding: Deploy a cloud-managed WAF and DDoS mitigation service at the API Gateway entry point to block SQL injection and cross-site scripting (XSS) attempts.
+
+QUESTION 3: JUSTIFY EXPECTED OUTCOMES FOR SECURITY POSTURE AND OPERATIONS
+- Stronger Security Posture: Centralizing identities and enforcing MFA prevents credential harvesting and unauthorized logins. Removing hardcoded secrets from code blocks eliminates credential exposure risks.
+- Streamlined Identity Lifecycle: Single Sign-On allows security teams to instantly revoke access credentials across all integrated systems during employee offboarding, mitigating insider threats.
+- Automated Edge Defenses: Placing a WAF at the gateway ensures threat requests are filtered before hitting computing resources, preserving server performance and uptime.
+
+QUESTION 4: IDENTIFY KEY ISSUES IN MONITORING AND COMPLIANCE
+- Siloed Logging Systems: On-premises servers and cloud services log events separately. There is no central log aggregator, preventing cross-system correlation during security incidents.
+- Lack of Real-Time Alerting: Log files are stored without automated keyword filtering or real-time alert triggers, meaning system anomalies are only discovered after an outage occurs.
+- Manual Compliance Verification: Security policy compliance is audited manually, which is error-prone, slow, and cannot detect configuration drift between audits.
+- No Central Audit Trail: Access logs are distributed, making it easy for an intruder to erase logs on compromised machines without detection, violating regulatory accountability requirements.
+
+QUESTION 5: PROPOSE IMPROVEMENTS FOR MONITORING, LOGGING, AND POLICY-AS-CODE
+- Centralized SIEM & Log Aggregator: Deploy a centralized log collection and SIEM system (e.g., Splunk / ELK Stack) that aggregates logs from cloud networks, Kubernetes nodes, on-premises databases, and API gateways.
+- Real-Time Observability & Alerting: Configure Prometheus and Grafana for system metrics monitoring, and set up alert rules to notify the SRE team via Slack/PagerDuty when CPU usage exceeds 85% or HTTP 5xx errors spike.
+- Automated Policy-as-Code: Implement policy-as-code tools (e.g., Open Policy Agent or Terraform Sentinel) in CI/CD pipelines to block the deployment of non-compliant infrastructure (e.g., public S3 buckets, unencrypted disks).
+- Immutable Log Archiving: Configure logs to write to WORM storage buckets with strict retention periods, ensuring audit logs cannot be modified or deleted.
+
+QUESTION 6: JUSTIFY EXPECTED OUTCOMES FOR VISIBILITY AND COMPLIANCE READINESS
+- Unified Operational Visibility: Centralized logging allows SRE teams to trace requests across the hybrid system, reducing Root Cause Analysis (RCA) time from days to minutes.
+- Automated Drift Detection: Policy-as-Code prevents human configuration errors and guarantees that all cloud resources conform to security baselines.
+- Audit Readiness: Immutable audit trails ensure that compliance officers can immediately produce verified, unalterable access logs during audits, simplifying compliance validation.
